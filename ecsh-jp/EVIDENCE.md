@@ -1,3 +1,30 @@
+# ECSH-JP v0.60 — 実機検証の証拠台帳
+
+**根拠：** 著者側Windows実行ログ、配布ソース、静的検査。第三者認証ではありません。記録日：2026年12月1日。
+
+| 証拠ID | 実際に確認した結果 | 限界・未確認部分 |
+| --- | --- | --- |
+| WIN-REG-01 | `Ran 253 tests in 336.538s`、`OK (skipped=1)`、`EXIT_CODE=0` | 初期化・後始末修正版の結果。最新版のログ障害対策版ではない |
+| WIN-REG-00 | 旧候補で`Ran 253 tests in 320.755s`、`OK (skipped=1)` | WIN-REG-01とは別候補であり、件数を合算しない |
+| WIN-PRE-02 | `POWERSHELL_PARSE_PASS`、`PIN_ALIGNMENT_PASS`、`TRUSTED_BUNDLE_PASS 12`、`SAFETY_HOLD_CONFIRMED`、`V60_CLEANUP_STATIC_PREFLIGHT_PASS` | 最新のログ障害対策版の起動前確認。管理者実行や異常系の実動作は未検証 |
+| WIN-ACL-READ | 通常権限（Medium）でのACL読み取り。Downloadsのソース領域は本人にFullControl | Downloadsは保護された本番実行領域ではない |
+| WIN-RESIDUAL | 一時アカウント残存0件、監査ログフォルダ1件。通常ユーザーの`icacls`は終了コード5 | ログフォルダが適切なACLかどうかまでは確定できない |
+| STATIC-LAUNCH | 信頼済み12ファイルのハッシュ確認、`REVIEW DRAFT HOLD`の存在確認 | 静的検査は実際の権限分離の証明ではない |
+
+## 未検証事項
+
+- v0.60の管理者権限による統合実行、ACL役割分離、240操作の試験。
+- Windowsでの障害注入時・監査ログ書き込み失敗時の実際の後始末。
+- シンボリックリンクの拒否試験（Windows側の作成権限不足でSKIP）。
+- 最新ログ障害対策版そのものに対する全253件のWindows回帰。
+- 導入先ごとの適用要求の確定、担当者認証、組織運用上の証拠。
+
+**判定：** 試験に成功した範囲の動作については根拠になるが、「政府の全要求に準拠」「管理者実行までFULL PASS」とは主張しません。
+
+---
+
+# English version
+
 # ECSH-JP v0.60 — Verification evidence register
 
 **Evidence type:** Author-provided Windows console logs and source package/static review. **Not an independent third-party certification.** Date: 2026-12-01.

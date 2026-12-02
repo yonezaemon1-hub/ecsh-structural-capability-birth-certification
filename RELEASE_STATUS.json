@@ -14,7 +14,7 @@
   "frozen_source_zip_sha256": "ac8d1f0765561bfc5b67442e58636a601602073049b24608df4285a3080912e4",
   "private_patent_claim_chart_in_repository": false,
   "zenodo_published": true,
-  "github_tag_created": false,
+  "github_tag_created": true,
   "rights": "ALL_RIGHTS_RESERVED_NO_OPEN_SOURCE_LICENSE",
   "patent_license_granted": false,
   "published_date": "2026-09-17"
